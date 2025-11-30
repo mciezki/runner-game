@@ -1,0 +1,40 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Extinction Run"
+run/main_scene="uid://dg0wmr53wrp3e"
+config/features=PackedStringArray("4.5", "Forward Plus")
+config/icon="res://icon.svg"
+
+[autoload]
+
+Main="*res://scripts/main.gd"
+
+[display]
+
+window/stretch/mode="viewport"
+window/stretch/aspect="expand"
+
+[layer_names]
+
+2d_render/layer_1="world"
+2d_render/layer_2="collision_objects"
+2d_render/layer_3="player"
+
+[physics]
+
+2d/default_gravity=1200.0
+2d/default_gravity_vector=Vector2(0, 2)
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0

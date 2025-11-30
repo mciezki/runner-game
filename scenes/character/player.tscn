@@ -1,0 +1,87 @@
+[gd_scene load_steps=16 format=3 uid="uid://cn62jmd1t7sm7"]
+
+[ext_resource type="Texture2D" uid="uid://ckxqfm865nfmf" path="res://assets/characters/walk/Wraith_01_Moving Forward_000.png" id="1_iinkm"]
+[ext_resource type="Script" uid="uid://b8auqoktv26nk" path="res://scripts/player.gd" id="1_vreni"]
+[ext_resource type="Texture2D" uid="uid://djchfqtu4mcm" path="res://assets/characters/walk/Wraith_01_Moving Forward_001.png" id="2_vreni"]
+[ext_resource type="Texture2D" uid="uid://bsn06h7sha3da" path="res://assets/characters/walk/Wraith_01_Moving Forward_002.png" id="3_7r6u0"]
+[ext_resource type="Texture2D" uid="uid://bsrf8m5p1nt1b" path="res://assets/characters/walk/Wraith_01_Moving Forward_003.png" id="4_e5n5u"]
+[ext_resource type="Texture2D" uid="uid://mumvmaon0t05" path="res://assets/characters/walk/Wraith_01_Moving Forward_004.png" id="5_ba010"]
+[ext_resource type="Texture2D" uid="uid://okxdxmjw0ogv" path="res://assets/characters/walk/Wraith_01_Moving Forward_005.png" id="6_jb4us"]
+[ext_resource type="Texture2D" uid="uid://bnvtkgthy8jai" path="res://assets/characters/walk/Wraith_01_Moving Forward_006.png" id="7_ux0ro"]
+[ext_resource type="Texture2D" uid="uid://dq0ibf671byji" path="res://assets/characters/walk/Wraith_01_Moving Forward_007.png" id="8_vhx6d"]
+[ext_resource type="Texture2D" uid="uid://jydm406vhc0" path="res://assets/characters/walk/Wraith_01_Moving Forward_008.png" id="9_2smwq"]
+[ext_resource type="Texture2D" uid="uid://dfqrd1xu0iemg" path="res://assets/characters/walk/Wraith_01_Moving Forward_009.png" id="10_x06ku"]
+[ext_resource type="Texture2D" uid="uid://covmf455nltq" path="res://assets/characters/walk/Wraith_01_Moving Forward_010.png" id="11_pygui"]
+[ext_resource type="Texture2D" uid="uid://d3r5ivgaec5nq" path="res://assets/characters/walk/Wraith_01_Moving Forward_011.png" id="12_okkwj"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p86hl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_iinkm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_vreni")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_7r6u0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_e5n5u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ba010")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_jb4us")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ux0ro")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_vhx6d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_2smwq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_x06ku")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_pygui")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_okkwj")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_71sfj"]
+radius = 23.0
+height = 72.0
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_vreni")
+JUMP_VELOCITY = -1000.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.25, 0.25)
+sprite_frames = SubResource("SpriteFrames_p86hl")
+animation = &"walk"
+autoplay = "walk"
+frame = 7
+frame_progress = 0.36988795
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-5, -12)
+shape = SubResource("CapsuleShape2D_71sfj")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(464, 86.99999)
+scale = Vector2(0.9887223, 0.9410442)
+limit_top = 648
+limit_bottom = 0

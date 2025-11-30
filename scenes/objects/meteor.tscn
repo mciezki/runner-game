@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://dkkg01dysox4h"]
+
+[ext_resource type="Script" uid="uid://dg7osr357i6ww" path="res://scripts/meteor.gd" id="1_8xfb5"]
+[ext_resource type="Texture2D" uid="uid://b0hpjfpfnjbbf" path="res://assets/objects/desert_rock1.png" id="2_tgeul"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tgeul"]
+radius = 20.0
+
+[node name="Meteor" type="RigidBody2D"]
+collision_layer = 2
+collision_mask = 5
+gravity_scale = 0.0
+script = ExtResource("1_8xfb5")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_tgeul")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_tgeul")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(-37, -10, 70, 32)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

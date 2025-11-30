@@ -1,0 +1,60 @@
+[gd_scene load_steps=6 format=3 uid="uid://dyjo7kg4v2oms"]
+
+[ext_resource type="Texture2D" uid="uid://ocad0shjjt0g" path="res://assets/background/Background1.png" id="1_bkp1e"]
+[ext_resource type="Texture2D" uid="uid://bvkdib4gx4v12" path="res://assets/background/BG.png" id="1_wisxt"]
+[ext_resource type="Texture2D" uid="uid://bpkpamw52xoph" path="res://assets/background/Background2.png" id="2_cbsqf"]
+[ext_resource type="Texture2D" uid="uid://dytsf7ile338k" path="res://assets/background/Background3.png" id="3_wisxt"]
+[ext_resource type="Texture2D" uid="uid://cndem4pxypaw5" path="res://assets/background/Background4.png" id="4_wax1t"]
+
+[node name="Background" type="Node2D"]
+texture_filter = 1
+
+[node name="BackgroundParalax" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="BackgroundParalax"]
+position = Vector2(576, 325.5)
+scale = Vector2(7.2, 7.1666665)
+texture = ExtResource("1_wisxt")
+
+[node name="Parallax2D" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.2, 0.2)
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D"]
+scale = Vector2(7.2, 7.2000003)
+texture = ExtResource("1_bkp1e")
+centered = false
+
+[node name="Parallax2D2" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.3, 0.3)
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D2"]
+scale = Vector2(7.2, 7.2000003)
+texture = ExtResource("2_cbsqf")
+centered = false
+
+[node name="Parallax2D3" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.4, 0.4)
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D3"]
+scale = Vector2(7.2, 7.2000003)
+texture = ExtResource("3_wisxt")
+centered = false
+
+[node name="Parallax2D4" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D4"]
+scale = Vector2(7.2, 7.2000003)
+texture = ExtResource("4_wax1t")
+centered = false

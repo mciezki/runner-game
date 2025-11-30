@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://bk1w663ogod8w"]
+
+[ext_resource type="Texture2D" uid="uid://dsb3nr5k0573m" path="res://assets/objects/cave_rock3.png" id="1_2dker"]
+[ext_resource type="Script" uid="uid://dage0afvehyba" path="res://scripts/rock.gd" id="1_7c88i"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7c88i"]
+radius = 22.022715
+
+[node name="Rock" type="StaticBody2D"]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_7c88i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_2dker")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2, 9)
+shape = SubResource("CircleShape2D_7c88i")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(1, 1)
+rect = Rect2(-44, -29, 86, 60)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
